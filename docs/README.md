@@ -54,8 +54,10 @@ records, because the SPF policy has to include SES.
   the one `dyndns` keeps current with the home IP.
 - **SPF** allows SES (outbound relay) and `a:mail.jkandler.de` (anything
   the homeserver sends directly), and hard-fails (`-all`) everything else.
-- **DMARC** is monitor-only (`p=none`), reports go to the mailbox itself.
-  Raise it to quarantine/reject once the reports look clean.
+- **DMARC** quarantines mail failing SPF and DKIM alignment
+  (`p=quarantine`) and requests no aggregate reports (no `rua`): the
+  end-to-end tests passed SPF, DKIM and DMARC, and the daily reports
+  only cluttered the mailbox. Raise it to `p=reject` next.
 
 ## Security scan exceptions
 

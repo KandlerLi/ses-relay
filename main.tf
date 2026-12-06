@@ -114,11 +114,11 @@ resource "aws_route53_record" "spf" {
   records = ["v=spf1 a:mail.${var.domain_name} include:amazonses.com -all"]
 }
 
-# Monitor-only for now: see README, "Mail DNS for Stalwart".
+# See README, "Mail DNS for Stalwart".
 resource "aws_route53_record" "dmarc" {
   zone_id = var.route53_zone_id
   name    = "_dmarc.${var.domain_name}"
   type    = "TXT"
   ttl     = 600
-  records = ["v=DMARC1; p=none; rua=mailto:julian@${var.domain_name}"]
+  records = ["v=DMARC1; p=quarantine"]
 }
