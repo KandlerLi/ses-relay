@@ -94,9 +94,9 @@ verified domain) and it can't be requested through Terraform or the
 CLI -- it's an AWS Support case with human review, requested once from
 the SES console (*Account dashboard -> Request production access*).
 The account is expected to keep a bounce/complaint handling process;
-watch those rates in the SES console. Until a real send to a
-non-verified recipient has been confirmed, treat "arbitrary recipients
-work" as granted-but-unproven.
+watch those rates in the SES console. Sends to recipients that are no
+SES identity are confirmed: from Stalwart on 2026-10-11, from Authelia
+on 2026-12-07 (HI-112).
 
 `aws_ses_email_identity.recipient` is now unnecessary for delivery but
 harmless; it stays in place rather than being removed in the same
