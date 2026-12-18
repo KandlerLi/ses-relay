@@ -6,7 +6,7 @@ on:
 
 jobs:
   terraform:
-    uses: KandlerLi/gha-common/.github/workflows/terraform-checks.yml@v2.1.1
+    uses: KandlerLi/gha-common/.github/workflows/terraform-checks.yml@v2.1.2
     with:
       aws_region: eu-central-1
     secrets: inherit
